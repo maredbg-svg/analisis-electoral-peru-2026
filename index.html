@@ -13,13 +13,31 @@
   --warning:#e67e22;--success:#27ae60;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:20px;max-width:1200px;margin:0 auto}
+html,body{overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:20px;max-width:1200px;margin:0 auto;-webkit-text-size-adjust:100%}
 h1{font-family:'Space Mono',monospace;font-size:1.4rem;color:var(--accent);margin-bottom:4px}
 .subtitle{color:var(--text-dim);font-size:0.82rem;margin-bottom:24px;font-family:'Space Mono',monospace}
 .grid{display:grid;gap:14px;margin-bottom:18px}
 .grid-3{grid-template-columns:1fr 1fr 1fr}
 .grid-4{grid-template-columns:1fr 1fr 1fr 1fr}
 @media(max-width:768px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){
+  body{padding:12px}
+  h1{font-size:1.15rem}
+  .subtitle{font-size:0.72rem;margin-bottom:16px}
+  .card{padding:12px}
+  .big-num{font-size:1.4rem}
+  .mega{font-size:1.5rem}
+  .section-title{font-size:0.88rem;margin:18px 0 8px}
+  .highlight-box{padding:12px}
+  .grid-4{grid-template-columns:1fr 1fr;gap:10px}
+  .chart-container{height:260px!important}
+  .chart-container.tall{height:480px!important}
+  .chart-dual .chart-container{height:380px!important}
+  table{font-size:0.72rem}
+  .prose{font-size:0.78rem}
+  .method-btn{font-size:0.65rem!important;padding:4px 8px!important}
+}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
 .card-title{font-family:'Space Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-dim);margin-bottom:8px}
 .big-num{font-family:'Space Mono',monospace;font-size:1.8rem;font-weight:700}
@@ -100,7 +118,7 @@ details.data-details[open] summary{margin-bottom:8px;color:var(--accent)}
 </div>
 
 <!-- DATOS VERIFICADOS CON FUENTE ONPE -->
-<div class="card">
+<div class="card scroll-table">
 <h4 style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);margin-bottom:6px">Datos verificados de la ONPE (votos absolutos publicados por medios)</h4>
 <p style="font-size:0.7rem;color:var(--text-dim);margin-bottom:8px">Fuentes: La República, Infobae, CNN — citando directamente la plataforma ONPE con hora de corte</p>
 <div class="chart-container"><canvas id="chartVotos"></canvas></div>
@@ -423,7 +441,7 @@ function renderDerived() {
   if (s4c) {
     const order = ['ipsos','datum','onpe','hibrido'];
     const borders = {ipsos:'var(--sanchez)',datum:'var(--rla)',onpe:'var(--success)',hibrido:'var(--accent)'};
-    let h = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">`;
+    let h = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">`;
     order.forEach(m => {
       const r = res[m];
       const d = r.diff;
@@ -530,7 +548,7 @@ renderDerived();
 </div>
 </div>
 
-<div class="card" style="margin-top:14px">
+<div class="card scroll-table" style="margin-top:14px">
 <h4 style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--accent);margin-bottom:10px">📊 Actas al JEE por región — datos ONPE verificados</h4>
 <table>
 <thead>
@@ -573,7 +591,7 @@ renderDerived();
 <h3 style="color:var(--accent)">🔍 ¿Pueden las actas del JEE cambiar el resultado?</h3>
 <div class="prose">
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0">
   <div class="card" style="text-align:center">
     <div class="card-title">Actas al JEE</div>
     <div class="big-num" style="color:var(--keiko)">2,723</div>
